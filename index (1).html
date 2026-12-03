@@ -1,0 +1,2827 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Четыре Колеса (4-shina.ru) — Шины, диски и АКБ в Екатеринбурге</title>
+  <meta name="description" content="Интернет-магазин шин, дисков и АКБ Четыре Колеса. Подбор по автомобилю и параметрам. Доставка по Екатеринбургу, Арамилю, Сысерти, Березовскому и области.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f9fe;
+      --bg-ice: #eef4fc;
+      --surface: #ffffff;
+      --navy: #0b1930;
+      --navy-soft: #1e3354;
+      --text: #0f1f38;
+      --muted: #60728f;
+      --muted-light: #8a9bb5;
+      --border: rgba(15, 39, 84, 0.09);
+      --border-strong: rgba(29, 78, 216, 0.22);
+      --blue: #1d4ed8;
+      --blue-hover: #1e40af;
+      --blue-mid: #3b82f6;
+      --blue-soft: #eff6ff;
+      --blue-tint: #dbeafe;
+      --sky: #0284c7;
+      --green: #0f9d58;
+      --green-soft: #ecfdf5;
+      --radius-xs: 8px;
+      --radius-sm: 12px;
+      --radius: 18px;
+      --radius-lg: 24px;
+      --shadow-xs: 0 2px 8px rgba(11, 25, 48, 0.04);
+      --shadow-sm: 0 8px 24px -8px rgba(15, 39, 84, 0.08);
+      --shadow: 0 18px 44px -16px rgba(15, 39, 84, 0.12);
+      --shadow-blue: 0 14px 32px -10px rgba(29, 78, 216, 0.34);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    svg { display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== ПЛАВНОЕ ПОЯВЛЕНИЕ СЕКЦИЙ ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== ВЕРХНЯЯ СТРОКА ===== */
+    .topbar {
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .topbar-inner {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 6px 0;
+    }
+    .topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--navy-soft);
+      font-weight: 500;
+    }
+    .status-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue-mid);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+    .topbar-link {
+      transition: color 0.25s var(--ease);
+    }
+    .topbar-link:hover { color: var(--blue); }
+    .tg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      transition: all 0.25s var(--ease);
+    }
+    .tg-pill:hover { background: var(--blue-tint); }
+
+    /* ===== ШАПКА ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s var(--ease);
+    }
+    .header.scrolled { box-shadow: var(--shadow-xs); }
+    .header-inner {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #1d4ed8 0%, #0f2c75 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px -4px rgba(29, 78, 216, 0.4);
+      transition: transform 0.35s var(--ease);
+    }
+    .logo:hover .logo-mark { transform: rotate(28deg); }
+    .logo-name {
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+    .logo-domain {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      font-weight: 500;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav a {
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy-soft);
+      transition: all 0.25s var(--ease);
+      white-space: nowrap;
+    }
+    .nav a:hover {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .search-mini {
+      position: relative;
+      width: 210px;
+      transition: width 0.35s var(--ease);
+    }
+    .search-mini:focus-within { width: 260px; }
+    .search-mini input {
+      width: 100%;
+      height: 40px;
+      padding: 0 36px 0 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: all 0.25s var(--ease);
+    }
+    .search-mini input::placeholder { color: var(--muted-light); }
+    .search-mini input:focus {
+      background: #fff;
+      border-color: var(--blue-mid);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+    }
+    .search-mini button {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: color 0.2s ease;
+    }
+    .search-mini button:hover { color: var(--blue); }
+
+    .phone-wrap {
+      text-align: right;
+      line-height: 1.25;
+    }
+    .phone-link {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      transition: color 0.2s ease;
+    }
+    .phone-link:hover { color: var(--blue); }
+    .phone-time { font-size: 11.5px; color: var(--muted); }
+
+    .cart-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .cart-trigger:hover {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+      box-shadow: var(--shadow-blue);
+    }
+    .cart-count {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s var(--ease);
+    }
+    .cart-trigger:hover .cart-count { background: #fff; color: var(--blue); }
+
+    .burger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer;
+      place-items: center;
+    }
+
+    .mobile-drawer {
+      display: none;
+      padding: 14px 0 18px;
+      border-top: 1px solid var(--border);
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .mobile-links a {
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: var(--bg-soft);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--navy-soft);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      padding: 52px 0 64px;
+      background:
+        radial-gradient(62% 58% at 88% 8%, rgba(59, 130, 246, 0.11), transparent 70%),
+        radial-gradient(50% 50% at 8% 85%, rgba(29, 78, 216, 0.06), transparent 70%),
+        linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-head {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-tint);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4.1vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--navy);
+    }
+    .hero h1 span {
+      color: var(--blue);
+    }
+    .hero-desc {
+      margin-top: 14px;
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .metric {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .metric strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .metric span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ===== ПАНЕЛЬ ПОДБОРА ===== */
+    .picker {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .picker-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px 0;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .picker-tabs::-webkit-scrollbar { display: none; }
+    .picker-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 20px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 12px 12px 0 0;
+      transition: all 0.25s var(--ease);
+      white-space: nowrap;
+    }
+    .picker-tab:hover { color: var(--navy); }
+    .picker-tab.active {
+      background: #fff;
+      color: var(--blue);
+      box-shadow: 0 -2px 10px rgba(15, 39, 84, 0.04);
+    }
+    .picker-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 0;
+      height: 2.5px;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+
+    .picker-body { padding: 26px 28px 24px; }
+    .picker-pane {
+      display: none;
+      animation: paneFade 0.35s var(--ease);
+    }
+    .picker-pane.active { display: block; }
+    @keyframes paneFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+    .form-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .field select, .field input, .field textarea {
+      width: 100%;
+      height: 44px;
+      padding: 0 13px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--bg-soft);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.25s var(--ease);
+    }
+    .field textarea {
+      height: auto;
+      min-height: 88px;
+      padding: 11px 13px;
+      resize: vertical;
+    }
+    .field select:hover, .field input:hover { border-color: rgba(29, 78, 216, 0.28); }
+    .field select:focus, .field input:focus, .field textarea:focus {
+      background: #fff;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+    }
+    .field select:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .picker-foot {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .quick-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .chip:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+      transform: translateY(-1px);
+    }
+
+    .car-match {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-tint);
+      display: none;
+      animation: paneFade 0.35s var(--ease);
+    }
+    .car-match.visible { display: block; }
+    .car-match-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .car-match-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .car-btn {
+      border: 1px solid var(--blue-tint);
+      background: #fff;
+      color: var(--blue);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .car-btn:hover {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    /* ===== КНОПКИ ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.28s var(--ease);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: var(--shadow-blue);
+    }
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+    .btn-soft {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue-tint);
+    }
+    .btn-soft:hover {
+      background: var(--blue-tint);
+    }
+    .btn-ghost {
+      background: #fff;
+      color: var(--navy-soft);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--blue-mid);
+      color: var(--blue);
+      background: var(--bg-soft);
+    }
+    .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 9px; }
+
+    /* ===== РАСКРЫВАЮЩИЙСЯ КАТАЛОГ (СКРЫТ ПО УМОЛЧАНИЮ) ===== */
+    .catalog-section {
+      display: none;
+      padding: 44px 0 56px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      animation: paneFade 0.45s var(--ease);
+    }
+    .catalog-section.open { display: block; }
+
+    .catalog-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .catalog-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+    .seg-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .seg-pill {
+      height: 34px;
+      padding: 0 15px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .seg-pill:hover { color: var(--navy); background: var(--bg-soft); }
+    .seg-pill.active { background: var(--blue); color: #fff; }
+
+    .sort-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .sort-box select {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--navy);
+      font-weight: 600;
+      outline: none;
+    }
+
+    .active-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--blue-tint);
+      color: var(--blue);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .filter-chip button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.32s var(--ease);
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--blue-tint);
+    }
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      min-height: 22px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-ice);
+      color: var(--navy-soft);
+    }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-promo { background: #e0f2fe; color: #0369a1; }
+
+    .p-visual {
+      height: 142px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #f8fbff 0%, #eff5fd 100%);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease);
+    }
+    .product-card:hover .p-visual svg { transform: scale(1.05); }
+    .p-visual svg { transition: transform 0.35s var(--ease); }
+
+    .p-brand {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+    }
+    .p-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 4px 0 10px;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .p-name:hover { color: var(--blue); }
+    .p-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .p-spec {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .p-bottom {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .p-stock {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .p-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .p-price { font-size: 19px; font-weight: 800; color: var(--navy); }
+    .p-old { font-size: 12.5px; color: var(--muted-light); text-decoration: line-through; margin-left: 5px; }
+    .p-set { font-size: 11.5px; color: var(--muted); }
+
+    .p-actions { display: flex; gap: 8px; }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+    .stepper button {
+      width: 28px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stepper button:hover { background: var(--blue-tint); color: var(--blue); }
+    .stepper span { min-width: 24px; text-align: center; font-size: 13px; font-weight: 700; }
+    .p-buy {
+      flex: 1;
+      height: 38px;
+      border-radius: 10px;
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .p-buy:hover { background: var(--blue-hover); }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      background: #fff;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 44px 20px;
+      text-align: center;
+    }
+    .empty-box h3 { font-size: 17px; margin-bottom: 6px; color: var(--navy); }
+    .empty-box p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+
+    /* ===== ОБЩИЕ СЕКЦИИ ===== */
+    .section { padding: 68px 0; }
+    .section-alt { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .sec-title {
+      font-size: clamp(24px, 2.8vw, 31px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .sec-sub {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ===== ВИТРИНА КАТЕГОРИЙ (ВМЕСТО СРАЗУ ТОВАРОВ) ===== */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .cat-card {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 250px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.35s var(--ease);
+      box-shadow: var(--shadow-xs);
+    }
+    .cat-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--blue-tint);
+      box-shadow: var(--shadow);
+    }
+    .cat-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .cat-count {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .cat-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .cat-card p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 240px;
+    }
+    .cat-art {
+      width: 92px;
+      height: 92px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #f1f6fe 0%, #e4eefc 100%);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.4s var(--ease);
+    }
+    .cat-card:hover .cat-art { transform: scale(1.06) rotate(6deg); }
+    .cat-link {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .cat-link svg { transition: transform 0.25s var(--ease); }
+    .cat-card:hover .cat-link svg { transform: translateX(4px); }
+
+    /* ===== ДЕТАЛИЗИРОВАННЫЕ ПРЕИМУЩЕСТВА ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .feat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: all 0.3s var(--ease);
+    }
+    .feat-card:hover {
+      border-color: var(--blue-tint);
+      box-shadow: var(--shadow-sm);
+    }
+    .feat-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+    .feat-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .feat-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ===== СПЕЦПРЕДЛОЖЕНИЯ (СКАД/КИК И TELEGRAM) ===== */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+    .promo-card {
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .promo-primary {
+      background: linear-gradient(135deg, #1d4ed8 0%, #172554 100%);
+      color: #fff;
+      box-shadow: var(--shadow-blue);
+    }
+    .promo-primary p { color: rgba(255, 255, 255, 0.82); font-size: 14.5px; max-width: 480px; }
+    .promo-light {
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+    .promo-light p { color: var(--muted); font-size: 14.5px; }
+    .promo-label {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .promo-primary .promo-label { background: rgba(255, 255, 255, 0.16); color: #dbeafe; }
+    .promo-light .promo-label { background: var(--blue-soft); color: var(--blue); }
+    .promo-card h3 {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .btn-white {
+      background: #fff;
+      color: var(--blue);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    }
+    .btn-white:hover { background: var(--blue-soft); transform: translateY(-1px); }
+
+    /* ===== БРЕНДЫ ===== */
+    .brand-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand-item {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy-soft);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .brand-item:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+      transform: translateY(-2px);
+    }
+
+    /* ===== ДОСТАВКА И ШИНОМОНТАЖ ===== */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-xs);
+    }
+    .city-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .city-tab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--navy-soft);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .city-tab:hover { border-color: var(--blue-mid); color: var(--blue); }
+    .city-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .city-info {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--navy-soft);
+      min-height: 76px;
+    }
+    .note-strip {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      border-left: 3px solid var(--blue);
+      font-size: 13px;
+      color: var(--navy-soft);
+    }
+
+    .service-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin: 20px 0 24px;
+    }
+    .service-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .service-list li strong { color: var(--navy); }
+    .check-ico {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-wrap {
+      display: grid;
+      gap: 10px;
+      max-width: 820px;
+    }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.25s var(--ease);
+    }
+    .faq-item.open { border-color: var(--blue-tint); }
+    .faq-btn {
+      width: 100%;
+      padding: 18px 22px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease);
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--blue-soft); }
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s var(--ease);
+    }
+    .faq-item.open .faq-content { max-height: 220px; }
+    .faq-content p {
+      padding: 0 22px 18px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ===== ПОДВАЛ ===== */
+    .footer {
+      background: var(--navy);
+      color: #9bb0cf;
+      padding: 56px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 32px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .footer h4 {
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .footer ul { list-style: none; display: grid; gap: 9px; font-size: 13.5px; }
+    .footer a { transition: color 0.2s ease; }
+    .footer a:hover { color: #fff; }
+    .footer-bot {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: #6f84a6;
+    }
+
+    /* ===== OVERLAY, DRAWER & MODALS ===== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 25, 48, 0.42);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease);
+    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: calc(100% - 24px);
+      max-width: 430px;
+      background: #fff;
+      border-radius: 20px;
+      z-index: 210;
+      transform: translateX(calc(100% + 24px));
+      transition: transform 0.38s var(--ease);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(11, 25, 48, 0.22);
+      overflow: hidden;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-head h3 { font-size: 17px; font-weight: 800; color: var(--navy); }
+    .icon-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--navy);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+    .icon-close:hover { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-tint); }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 22px; }
+    .cart-row {
+      display: flex;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      padding: 4px;
+    }
+    .cart-meta { flex: 1; }
+    .cart-title { font-size: 13.5px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+    .cart-sub { font-size: 12px; color: var(--muted); margin: 3px 0 8px; }
+    .cart-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cart-line-price { font-size: 14.5px; font-weight: 800; color: var(--navy); }
+    .del-btn { border: none; background: transparent; color: var(--muted-light); font-size: 12px; cursor: pointer; }
+    .del-btn:hover { color: #dc2626; }
+
+    .drawer-foot {
+      padding: 18px 22px;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+    }
+    .free-bar {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 11px;
+      margin-bottom: 14px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-tint);
+    }
+    .free-bar.done {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: #bbf7d0;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .total-row strong { font-size: 22px; font-weight: 800; color: var(--navy); }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s var(--ease);
+    }
+    .modal.open { opacity: 1; pointer-events: auto; }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 28px 64px rgba(11, 25, 48, 0.24);
+      transform: scale(0.95) translateY(8px);
+      transition: transform 0.3s var(--ease);
+    }
+    .modal.open .modal-card { transform: scale(1) translateY(0); }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .modal-head h3 { font-size: 18px; font-weight: 800; color: var(--navy); }
+    .modal-form { display: grid; gap: 14px; }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 13.5px;
+    }
+    .spec-table td {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-table td:first-child { color: var(--muted); }
+    .spec-table td:last-child { text-align: right; font-weight: 600; color: var(--navy); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 140%);
+      z-index: 300;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 16px 36px rgba(11, 25, 48, 0.26);
+      opacity: 0;
+      transition: all 0.35s var(--ease);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    /* ===== АДАПТИВ ===== */
+    @media (max-width: 1080px) {
+      .nav, .search-mini { display: none; }
+      .burger { display: grid; }
+      .hero-head { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: repeat(3, 1fr); }
+      .cat-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .product-grid { grid-template-columns: repeat(3, 1fr); }
+      .split-grid, .two-col { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .phone-wrap { display: none; }
+      .form-grid, .form-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-metrics { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .container { padding: 0 16px; }
+      .form-grid, .form-grid-4, .product-grid, .features-grid, .footer-grid { grid-template-columns: 1fr; }
+      .hero-metrics { grid-template-columns: 1fr; }
+      .picker-body { padding: 18px; }
+      .section { padding: 48px 0; }
+      .cart-sum { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-group">
+        <span class="status-dot">Каталог обновлён: <span id="catalogDate">03.12.2026</span></span>
+        <span>Доставим завтра после 13:00</span>
+      </div>
+      <div class="topbar-group">
+        <a href="#delivery" class="topbar-link">Екатеринбург и область</a>
+        <a href="#service" class="topbar-link">Шиномонтаж Арамиль / Сысерть</a>
+        <a href="https://t.me/" target="_blank" rel="noopener" class="tg-pill">Telegram: шины без наценки</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ШАПКА -->
+  <header class="header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#" class="logo" aria-label="Четыре Колеса">
+          <div class="logo-mark">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="logo-name">Четыре Колеса</div>
+            <div class="logo-domain">4-shina.ru</div>
+          </div>
+        </a>
+
+        <nav class="nav" aria-label="Основное меню">
+          <a href="#picker">Подбор</a>
+          <a href="#catalogSection" data-open-cat="tire">Шины</a>
+          <a href="#catalogSection" data-open-cat="disc">Диски</a>
+          <a href="#catalogSection" data-open-cat="akb">АКБ</a>
+          <a href="#delivery">Доставка</a>
+          <a href="#service">Шиномонтаж</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-right">
+          <form class="search-mini" id="searchForm">
+            <input type="search" id="searchInput" placeholder="205/55 R16, СКАД...">
+            <button type="submit" aria-label="Поиск">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+              </svg>
+            </button>
+          </form>
+
+          <div class="phone-wrap">
+            <a href="tel:+73432012044" class="phone-link">+7 (343) 201-20-44</a>
+            <div class="phone-time">Ежедневно 9:00–18:00</div>
+          </div>
+
+          <button type="button" class="cart-trigger" id="openCartBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
+              <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L22 7H6"/>
+            </svg>
+            <span class="cart-count" id="cartCount">0</span>
+            <span class="cart-sum" id="cartSum">0 ₽</span>
+          </button>
+
+          <button type="button" class="burger" id="burgerBtn" aria-label="Меню">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobileDrawer">
+        <form id="mobileSearchForm" style="display:flex; gap:8px;">
+          <input type="search" id="mobileSearchInput" placeholder="Поиск по размеру или бренду..." style="flex:1; height:40px; padding:0 14px; border-radius:10px; border:1px solid var(--border); background:var(--bg-soft);">
+          <button type="submit" class="btn btn-primary btn-sm" style="height:40px;">Найти</button>
+        </form>
+        <div class="mobile-links">
+          <a href="#catalogSection" data-open-cat="tire">Шины</a>
+          <a href="#catalogSection" data-open-cat="disc">Диски</a>
+          <a href="#catalogSection" data-open-cat="akb">АКБ</a>
+          <a href="#delivery">Доставка</a>
+          <a href="#service">Шиномонтаж</a>
+          <a href="tel:+73432012044" style="color:var(--blue); font-weight:700;">+7 (343) 201-20-44</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ГЛАВНЫЙ ЭКРАН И КОНФИГУРАТОР -->
+  <section class="hero" id="picker">
+    <div class="container">
+      <div class="hero-head">
+        <div>
+          <span class="eyebrow">Оптовый склад • Секретные условия при заказе на сайте</span>
+          <h1>Точный подбор <span>шин и дисков</span> для вашего авто</h1>
+          <p class="hero-desc">Выберите параметры или марку автомобиля — покажем актуальные позиции со склада. При заказе от 4 штук доставка по Екатеринбургу и ближайшим городам бесплатная.</p>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>6 000+</strong>
+            <span>моделей шин</span>
+          </div>
+          <div class="metric">
+            <strong>3 000+</strong>
+            <span>видов дисков</span>
+          </div>
+          <div class="metric">
+            <strong>от 4 шт.</strong>
+            <span>доставка 0 ₽</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ПЛАВНЫЙ ПОДБОР -->
+      <div class="picker">
+        <div class="picker-tabs" role="tablist">
+          <button type="button" class="picker-tab active" data-tab="tires">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+            Шины по размеру
+          </button>
+          <button type="button" class="picker-tab" data-tab="discs">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+            Диски по параметрам
+          </button>
+          <button type="button" class="picker-tab" data-tab="car">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M6 17l1-5 2-4h6l2 4 1 5"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+            Подбор по автомобилю
+          </button>
+        </div>
+
+        <div class="picker-body">
+          <!-- ШИНЫ -->
+          <div class="picker-pane active" id="pane-tires">
+            <div class="form-grid">
+              <div class="field">
+                <label for="tWidth">Ширина</label>
+                <select id="tWidth">
+                  <option value="">Любая</option>
+                  <option>175</option><option>185</option><option>195</option><option>205</option>
+                  <option>215</option><option>225</option><option>235</option><option>245</option>
+                  <option>255</option><option>265</option><option>275</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tHeight">Профиль</label>
+                <select id="tHeight">
+                  <option value="">Любой</option>
+                  <option>40</option><option>45</option><option>50</option><option>55</option>
+                  <option>60</option><option>65</option><option>70</option><option>75</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tDiam">Диаметр</label>
+                <select id="tDiam">
+                  <option value="">Любой</option>
+                  <option value="14">R14</option><option value="15">R15</option><option value="16">R16</option>
+                  <option value="17">R17</option><option value="18">R18</option><option value="19">R19</option>
+                  <option value="20">R20</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tSeason">Сезон</label>
+                <select id="tSeason">
+                  <option value="">Все сезоны</option>
+                  <option value="winter">Зимние</option>
+                  <option value="summer">Летние</option>
+                  <option value="mud">Грязевые / AT</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tStuds">Шипы</label>
+                <select id="tStuds">
+                  <option value="">Не важно</option>
+                  <option value="yes">Шипованные</option>
+                  <option value="no">Нешипованные</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tBrand">Производитель</label>
+                <select id="tBrand">
+                  <option value="">Все бренды</option>
+                  <option>Continental</option><option>Michelin</option><option>Ikon Tyres</option>
+                  <option>Pirelli</option><option>Yokohama</option><option>Hankook</option>
+                  <option>Gislaved</option><option>Cordiant</option><option>Viatti</option>
+                  <option>Triangle</option><option>Sailun</option><option>General Tire</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="picker-foot">
+              <div class="quick-row">
+                <span>Частые размеры:</span>
+                <button type="button" class="chip" data-quick-tire="185/65/15">185/65 R15</button>
+                <button type="button" class="chip" data-quick-tire="195/65/15">195/65 R15</button>
+                <button type="button" class="chip" data-quick-tire="205/55/16">205/55 R16</button>
+                <button type="button" class="chip" data-quick-tire="225/65/17">225/65 R17</button>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button type="button" class="btn btn-ghost" id="resetTireBtn">Сбросить</button>
+                <button type="button" class="btn btn-primary" id="applyTireBtn">Показать шины</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ДИСКИ -->
+          <div class="picker-pane" id="pane-discs">
+            <div class="form-grid">
+              <div class="field">
+                <label for="dDiam">Диаметр</label>
+                <select id="dDiam">
+                  <option value="">Любой</option>
+                  <option value="14">R14</option><option value="15">R15</option><option value="16">R16</option>
+                  <option value="17">R17</option><option value="18">R18</option><option value="19">R19</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dWidth">Ширина</label>
+                <select id="dWidth">
+                  <option value="">Любая</option>
+                  <option>5.5</option><option>6</option><option>6.5</option>
+                  <option>7</option><option>7.5</option><option>8</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dPcd">PCD</label>
+                <select id="dPcd">
+                  <option value="">Любая</option>
+                  <option>4*98</option><option>4*100</option><option>5*100</option>
+                  <option>5*108</option><option>5*112</option><option>5*114.3</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dEt">Вылет (ET)</label>
+                <select id="dEt">
+                  <option value="">Любой</option>
+                  <option>35</option><option>40</option><option>45</option><option>48</option><option>50</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dBrand">Производитель</label>
+                <select id="dBrand">
+                  <option value="">Все бренды</option>
+                  <option>СКАД</option><option>КиК (K&K)</option><option>Replay</option>
+                  <option>Yamato</option><option>Tech-Line</option><option>iFree</option>
+                  <option>Trebl штамп</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dColor">Цвет</label>
+                <select id="dColor">
+                  <option value="">Любой</option>
+                  <option value="серебристый">Серебристый</option>
+                  <option value="черный">Чёрный</option>
+                  <option value="черный алмаз">Чёрный алмаз</option>
+                  <option value="серый">Серый</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="picker-foot">
+              <div class="quick-row">
+                <span>Популярные:</span>
+                <button type="button" class="chip" data-quick-disc="15|4*98">R15 4*98</button>
+                <button type="button" class="chip" data-quick-disc="16|5*114.3">R16 5*114.3</button>
+                <button type="button" class="chip" data-quick-disc="17|5*112">R17 5*112</button>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button type="button" class="btn btn-ghost" id="resetDiscBtn">Сбросить</button>
+                <button type="button" class="btn btn-primary" id="applyDiscBtn">Показать диски</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ПО АВТО -->
+          <div class="picker-pane" id="pane-car">
+            <div class="form-grid form-grid-4">
+              <div class="field">
+                <label for="carMake">Марка</label>
+                <select id="carMake"><option value="">Выберите марку</option></select>
+              </div>
+              <div class="field">
+                <label for="carModel">Модель</label>
+                <select id="carModel" disabled><option value="">Сначала марку</option></select>
+              </div>
+              <div class="field">
+                <label for="carYear">Год</label>
+                <select id="carYear" disabled><option value="">Сначала модель</option></select>
+              </div>
+              <div class="field">
+                <label for="carMod">Модификация</label>
+                <select id="carMod" disabled><option value="">Сначала год</option></select>
+              </div>
+            </div>
+
+            <div class="car-match" id="carMatch">
+              <div class="car-match-title" id="carMatchTitle"></div>
+              <div class="car-match-list" id="carMatchList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- РЕЗУЛЬТАТЫ КАТАЛОГА (ОТКРЫВАЕТСЯ ТОЛЬКО ПО ЗАПРОСУ / ПОДБОРУ) -->
+  <section class="catalog-section" id="catalogSection" aria-live="polite">
+    <div class="container">
+      <div class="catalog-top">
+        <div>
+          <h2 class="sec-title" id="catalogTitle">Результаты подбора</h2>
+          <p class="sec-sub" id="catalogCount">Найдено позиций: 0</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost btn-sm" id="resetAllBtn" style="display:none;">Сбросить фильтры</button>
+          <button type="button" class="btn btn-soft btn-sm" id="hideCatalogBtn">Свернуть каталог</button>
+        </div>
+      </div>
+
+      <div class="catalog-bar">
+        <div class="seg-pills">
+          <button type="button" class="seg-pill active" data-cat="all">Все</button>
+          <button type="button" class="seg-pill" data-cat="tire">Шины</button>
+          <button type="button" class="seg-pill" data-cat="disc">Диски</button>
+          <button type="button" class="seg-pill" data-cat="akb">АКБ</button>
+        </div>
+        <div class="sort-box">
+          <label for="sortSelect">Сортировка:</label>
+          <select id="sortSelect">
+            <option value="popular">По популярности</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="brand">По бренду</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="active-tags" id="activeTags"></div>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- НАПРАВЛЕНИЯ КАТАЛОГА (ЧИСТАЯ ВИТРИНА ВМЕСТО СПИСКА ТОВАРОВ) -->
+  <section class="section reveal" id="directions">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Разделы каталога</h2>
+          <p class="sec-sub">Откройте нужную категорию, чтобы посмотреть наличие и актуальные цены</p>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm" data-open-cat="all">Открыть весь каталог</button>
+      </div>
+
+      <div class="cat-grid">
+        <div class="cat-card" data-open-cat="tire">
+          <div class="cat-card-top">
+            <div>
+              <span class="cat-count">6 000+ позиций</span>
+              <h3>Автошины</h3>
+              <p>Зимние шипованные, фрикционные, летние и грязевые AT от ведущих брендов</p>
+            </div>
+            <div class="cat-art">
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="25" fill="#1e3354" stroke="#0b1930" stroke-width="2.5"/>
+                <circle cx="32" cy="32" r="20" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5 4"/>
+                <circle cx="32" cy="32" r="13" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+                <circle cx="32" cy="32" r="4.5" fill="#1d4ed8"/>
+              </svg>
+            </div>
+          </div>
+          <span class="cat-link">Смотреть шины <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+
+        <div class="cat-card" data-open-cat="disc">
+          <div class="cat-card-top">
+            <div>
+              <span class="cat-count">3 000+ моделей</span>
+              <h3>Автодиски</h3>
+              <p>Литые, штампованные и кованые диски СКАД, КиК, Replay, Yamato, iFree</p>
+            </div>
+            <div class="cat-art">
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="24" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+                <path d="M32 10v44M10 32h44M16.5 16.5l31 31M47.5 16.5l-31 31" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="32" cy="32" r="7" fill="#0b1930"/>
+                <circle cx="32" cy="32" r="2.5" fill="#dbeafe"/>
+              </svg>
+            </div>
+          </div>
+          <span class="cat-link">Смотреть диски <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+
+        <div class="cat-card" data-open-cat="akb">
+          <div class="cat-card-top">
+            <div>
+              <span class="cat-count">В наличии</span>
+              <h3>Аккумуляторы</h3>
+              <p>Надёжный пуск в уральские морозы: Тюмень, Mutlu, Akom EFB, Varta</p>
+            </div>
+            <div class="cat-art">
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                <rect x="8" y="18" width="48" height="32" rx="6" fill="#1e3354"/>
+                <rect x="15" y="12" width="9" height="6" rx="2" fill="#3b82f6"/>
+                <rect x="40" y="12" width="9" height="6" rx="2" fill="#93c5fd"/>
+                <path d="M34 24l-7 11h6l-2 9 8-12h-6l1-8z" fill="#60a5fa"/>
+              </svg>
+            </div>
+          </div>
+          <span class="cat-link">Смотреть АКБ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРЕИМУЩЕСТВА -->
+  <section class="section section-alt reveal">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3>Доставка 0 ₽ от 4 шт.</h3>
+          <p>Бесплатно привезём комплект в Екатеринбург, Арамиль, Березовский, Реж и В. Пышму.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>Гарантия резерва</h3>
+          <p>Заказ на сайте закрепляет остаток на оптовом складе и фиксирует цену на момент заявки.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>Завтра после 13:00</h3>
+          <p>Быстрая отгрузка со склада и удобное согласование времени с водителем за час до приезда.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Прямые поставки</h3>
+          <p>Работаем оптом и в розницу, держим низкие цены на Continental, СКАД, КиК и General Tire.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- АКЦИИ: СКАД / КИК И TELEGRAM -->
+  <section class="section reveal" id="promos">
+    <div class="container">
+      <div class="split-grid">
+        <div class="promo-card promo-primary">
+          <div>
+            <span class="promo-label">Гарантия лучшей цены</span>
+            <h3>Диски СКАД и КиК (K&K) по вашей цене</h3>
+            <p>Нашли нужную модель СКАД или КиК дешевле в другом магазине? Пришлите ссылку на источник цены — постараемся сделать предложение ещё ниже.</p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-white" id="openPriceMatchBtn">Предложить свою цену</button>
+          </div>
+        </div>
+
+        <div class="promo-card promo-light">
+          <div>
+            <span class="promo-label">Telegram-канал 4-shina.ru</span>
+            <h3>Шины без наценки и закрытые распродажи</h3>
+            <p>Публикуем свежие поступления со склада, сезонные скидки и отвечаем на вопросы автовладельцев напрямую.</p>
+          </div>
+          <div>
+            <a href="https://t.me/" target="_blank" rel="noopener" class="btn btn-primary">Подписаться на канал</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БРЕНДЫ -->
+  <section class="section section-alt reveal">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Популярные бренды</h2>
+          <p class="sec-sub">Нажмите на производителя, чтобы сразу открыть его позиции в каталоге</p>
+        </div>
+      </div>
+      <div class="brand-cloud" id="brandCloud"></div>
+    </div>
+  </section>
+
+  <!-- ДОСТАВКА И ШИНОМОНТАЖ -->
+  <section class="section reveal" id="delivery">
+    <div class="container">
+      <div class="two-col">
+        <div class="panel">
+          <h2 class="sec-title" style="font-size:24px;">Доставка по городам</h2>
+          <p class="sec-sub">Выберите город, чтобы посмотреть условия:</p>
+          <div class="city-tabs" id="cityTabs"></div>
+          <div class="city-info" id="cityInfo"></div>
+          <div class="note-strip">
+            <strong>Важно:</strong> в магазине на РК «Арамильский привоз» выставлена только часть каталога. Оформляйте заказ на сайте заранее — без заказа наличие в розничной точке не гарантируется.
+          </div>
+        </div>
+
+        <div class="panel" id="service">
+          <h2 class="sec-title" style="font-size:24px;">Шиномонтаж и подбор</h2>
+          <p class="sec-sub">Арамиль • Сысерть • Консультация специалистов</p>
+          <ul class="service-list">
+            <li>
+              <span class="check-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></span>
+              <span><strong>Сезонный шиномонтаж</strong> — удобная запись на переобувку при покупке комплекта резины или дисков.</span>
+            </li>
+            <li>
+              <span class="check-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></span>
+              <span><strong>Проверка совместимости</strong> — сверим PCD, вылет (ET), DIA и индекс нагрузки под ваш автомобиль.</span>
+            </li>
+            <li>
+              <span class="check-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></span>
+              <span><strong>Оптовые и розничные заказы</strong> — работаем с частными клиентами и автопарками Свердловской области.</span>
+            </li>
+          </ul>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="tel:+73432012044" class="btn btn-primary">+7 (343) 201-20-44</a>
+            <button type="button" class="btn btn-ghost" id="openCallbackBtn">Заказать звонок</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt reveal" id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Частые вопросы</h2>
+          <p class="sec-sub">Коротко о доставке, резерве и условиях покупки</p>
+        </div>
+      </div>
+      <div class="faq-wrap">
+        <div class="faq-item open">
+          <button type="button" class="faq-btn">Когда доставка будет бесплатной?<span class="faq-icon">+</span></button>
+          <div class="faq-content"><p>При покупке от 4 шин или дисков доставка по Екатеринбургу, Арамилю, Березовскому, Режу и Верхней Пышме бесплатная. Заказы привозим на следующий день после 13:00.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-btn">Зачем оформлять заказ на сайте перед самовывозом?<span class="faq-icon">+</span></button>
+          <div class="faq-content"><p>Более 9 000 позиций хранятся на основном складе, а в магазине на РК «Арамильский привоз» представлена только часть ассортимента. Заказ на сайте резервирует комплект именно под вас и фиксирует цену.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-btn">Как работает акция «Своя цена» на диски СКАД и КиК?<span class="faq-icon">+</span></button>
+          <div class="faq-content"><p>Нажмите «Предложить свою цену», укажите нужную модель и ссылку на более выгодное предложение конкурента — менеджер проверит наличие и постарается сделать цену ещё ниже.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОДВАЛ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Четыре Колеса (4-shina.ru)</h4>
+          <p style="font-size:13.5px; line-height:1.65;">Интернет-магазин автомобильных шин, литых и штампованных дисков, а также АКБ в Екатеринбурге и Свердловской области.</p>
+        </div>
+        <div>
+          <h4>Каталог</h4>
+          <ul>
+            <li><a href="#catalogSection" data-open-cat="tire">Шины зимние и летние</a></li>
+            <li><a href="#catalogSection" data-open-cat="disc">Диски литые и штампованные</a></li>
+            <li><a href="#catalogSection" data-open-cat="akb">Аккумуляторы (АКБ)</a></li>
+            <li><a href="#picker">Подбор по автомобилю</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Покупателям</h4>
+          <ul>
+            <li><a href="#delivery">Доставка по области</a></li>
+            <li><a href="#service">Шиномонтаж Арамиль / Сысерть</a></li>
+            <li><a href="#promos">Своя цена на СКАД и КиК</a></li>
+            <li><a href="#faq">Частые вопросы</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <ul>
+            <li><a href="tel:+73432012044" style="color:#fff; font-weight:700; font-size:15.5px;">+7 (343) 201-20-44</a></li>
+            <li>Ежедневно 9:00–18:00</li>
+            <li>РК «Арамильский привоз»</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bot">
+        <span>2026 © «Четыре колеса» — шины и диски в Екатеринбурге и области</span>
+        <span>Информация на сайте не является публичной офертой</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ЗАТЕМНЕНИЕ -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- БОКОВАЯ КОРЗИНА -->
+  <aside class="drawer" id="cartDrawer" aria-label="Корзина">
+    <div class="drawer-head">
+      <h3>Корзина</h3>
+      <button type="button" class="icon-close" id="closeCartBtn" aria-label="Закрыть">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="free-bar" id="freeBar">Добавьте 4 шины или диска для бесплатной доставки</div>
+      <div class="total-row">
+        <span>Итого:</span>
+        <strong id="drawerTotal">0 ₽</strong>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn btn-ghost btn-sm" id="clearCartBtn" style="height:44px;">Очистить</button>
+        <button type="button" class="btn btn-primary" id="checkoutBtn" style="flex:1;">Оформить заказ</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- МОДАЛКА ЗАКАЗА -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Оформление заказа</h3>
+        <button type="button" class="icon-close" data-close-modal>&times;</button>
+      </div>
+      <form class="modal-form" id="checkoutForm">
+        <div class="field">
+          <label for="ordName">Ваше имя *</label>
+          <input type="text" id="ordName" required placeholder="Алексей">
+        </div>
+        <div class="field">
+          <label for="ordPhone">Телефон *</label>
+          <input type="tel" id="ordPhone" required placeholder="+7 (9__) ___-__-__">
+        </div>
+        <div class="field">
+          <label for="ordCity">Город</label>
+          <select id="ordCity">
+            <option>Екатеринбург</option><option>Арамиль</option><option>Сысерть</option>
+            <option>Березовский</option><option>Верхняя Пышма</option><option>Первоуральск</option>
+            <option>Заречный</option><option>Реж</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ordReceive">Способ получения</label>
+          <select id="ordReceive">
+            <option>Доставка завтра после 13:00</option>
+            <option>Самовывоз (РК «Арамильский привоз»)</option>
+            <option>Запись на шиномонтаж (Арамиль / Сысерть)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ordComment">Комментарий</label>
+          <textarea id="ordComment" placeholder="Адрес доставки или марка автомобиля"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Подтвердить заказ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА СВОЯ ЦЕНА / ЗВОНОК -->
+  <div class="modal" id="leadModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="leadTitle">Предложить свою цену</h3>
+        <button type="button" class="icon-close" data-close-modal>&times;</button>
+      </div>
+      <form class="modal-form" id="leadForm">
+        <div class="field">
+          <label for="leadName">Ваше имя *</label>
+          <input type="text" id="leadName" required placeholder="Иван">
+        </div>
+        <div class="field">
+          <label for="leadPhone">Телефон *</label>
+          <input type="tel" id="leadPhone" required placeholder="+7 (9__) ___-__-__">
+        </div>
+        <div class="field" id="leadNoteWrap">
+          <label for="leadNote">Модель диска и ссылка на цену конкурента</label>
+          <textarea id="leadNote" placeholder="Например: СКАД Женева R16, ссылка и желаемая цена"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА КАРТОЧКИ ТОВАРА -->
+  <div class="modal" id="productModal">
+    <div class="modal-card" id="productModalBody"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       ДЕМО-ДАННЫЕ ДЛЯ GITHUB PAGES
+       При подключении PHP 8 + MySQL замените на fetch('/api/catalog.php')
+       ========================================================================= */
+    const PRODUCTS = [
+      { id: 't1', category: 'tire', brand: 'Continental', model: 'IceContact 3', width: '205', height: '55', diam: '16', season: 'winter', studs: 'yes', price: 11490, oldPrice: 12600, stock: 16, popular: 99, promo: true, desc: 'Премиальная зимняя шипованная шина. Прямая поставка со склада.' },
+      { id: 't2', category: 'tire', brand: 'Ikon Tyres', model: 'Nordman 8', width: '195', height: '65', diam: '15', season: 'winter', studs: 'yes', price: 6850, oldPrice: 7400, stock: 24, popular: 97, promo: true, desc: 'Увеличенное количество шипов для уверенного торможения на льду.' },
+      { id: 't3', category: 'tire', brand: 'Michelin', model: 'X-Ice North 4', width: '215', height: '60', diam: '16', season: 'winter', studs: 'yes', price: 13200, oldPrice: null, stock: 12, popular: 95, promo: false, desc: 'Рекордное сцепление на льду и акустический комфорт на трассе.' },
+      { id: 't4', category: 'tire', brand: 'Pirelli', model: 'Ice Zero 2', width: '225', height: '65', diam: '17', season: 'winter', studs: 'yes', price: 11900, oldPrice: 12900, stock: 8, popular: 92, promo: true, desc: 'Зимняя шипованная шина для кроссоверов и внедорожников.' },
+      { id: 't5', category: 'tire', brand: 'Yokohama', model: 'iceGUARD iG60', width: '205', height: '55', diam: '16', season: 'winter', studs: 'no', price: 8390, oldPrice: null, stock: 20, popular: 90, promo: false, desc: 'Японская фрикционная («липучка») шина для города и мокрого асфальта.' },
+      { id: 't6', category: 'tire', brand: 'Cordiant', model: 'Snow Cross 2', width: '185', height: '65', diam: '15', season: 'winter', studs: 'yes', price: 4990, oldPrice: 5450, stock: 32, popular: 94, promo: true, desc: 'Усиленная боковина и уверенная проходимость в глубоком снегу.' },
+      { id: 't7', category: 'tire', brand: 'Viatti', model: 'Brina Nordico V-522', width: '195', height: '65', diam: '15', season: 'winter', studs: 'yes', price: 4750, oldPrice: null, stock: 28, popular: 88, promo: false, desc: 'Асимметричный рисунок протектора и стабильное поведение в колее.' },
+      { id: 't8', category: 'tire', brand: 'General Tire', model: 'Grabber AT3', width: '235', height: '65', diam: '17', season: 'mud', studs: 'no', price: 13800, oldPrice: 14900, stock: 8, popular: 91, promo: true, desc: 'Внедорожная шина All-Terrain в наличии по складской цене.' },
+      { id: 't9', category: 'tire', brand: 'Hankook', model: 'Ventus Prime 4 K135', width: '205', height: '55', diam: '16', season: 'summer', studs: 'no', price: 7650, oldPrice: null, stock: 16, popular: 89, promo: false, desc: 'Высокий ресурс пробега и короткий тормозной путь в дождь.' },
+      { id: 't10', category: 'tire', brand: 'Triangle', model: 'TH201 Sportex', width: '225', height: '45', diam: '18', season: 'summer', studs: 'no', price: 6990, oldPrice: 7600, stock: 12, popular: 86, promo: true, desc: 'Скоростная летняя шина с чёткой реакцией на руль.' },
+      { id: 't11', category: 'tire', brand: 'Sailun', model: 'Atrezzo Elite', width: '185', height: '65', diam: '15', season: 'summer', studs: 'no', price: 4390, oldPrice: null, stock: 40, popular: 85, promo: false, desc: 'Тихая и экономичная летняя шина для ежедневных поездок.' },
+      { id: 't12', category: 'tire', brand: 'Gislaved', model: 'Nord Frost 200', width: '215', height: '65', diam: '16', season: 'winter', studs: 'yes', price: 8950, oldPrice: null, stock: 16, popular: 93, promo: false, desc: 'Сбалансированная зимняя резина для кроссоверов и универсалов.' },
+      { id: 'd1', category: 'disc', brand: 'СКАД', model: 'Женева', diam: '16', dWidth: '6.5', pcd: '5*114.3', et: '45', dia: '67.1', color: 'серебристый', price: 6490, oldPrice: 7100, stock: 16, popular: 98, promo: true, desc: 'Литой алюминиевый диск завода СКАД. Участвует в акции «Своя цена».' },
+      { id: 'd2', category: 'disc', brand: 'СКАД', model: 'Мельбурн', diam: '17', dWidth: '7', pcd: '5*112', et: '45', dia: '57.1', color: 'черный алмаз', price: 8290, oldPrice: 8900, stock: 12, popular: 95, promo: true, desc: 'Двухцветный диск с алмазной проточкой для VW, Skoda, Audi.' },
+      { id: 'd3', category: 'disc', brand: 'КиК (K&K)', model: 'КС814 (Vesta)', diam: '15', dWidth: '6', pcd: '4*100', et: '50', dia: '60.1', color: 'черный алмаз', price: 5890, oldPrice: null, stock: 20, popular: 96, promo: false, desc: 'Штатные заводские параметры для Lada Vesta и Renault.' },
+      { id: 'd4', category: 'disc', brand: 'Replay', model: 'TY108', diam: '17', dWidth: '7', pcd: '5*114.3', et: '45', dia: '60.1', color: 'серебристый', price: 9150, oldPrice: null, stock: 8, popular: 87, promo: false, desc: 'Точная реплика оригинального дизайна Toyota Camry / RAV4.' },
+      { id: 'd5', category: 'disc', brand: 'iFree', model: 'Оригинал КС634', diam: '15', dWidth: '6', pcd: '4*98', et: '35', dia: '58.6', color: 'серый', price: 4950, oldPrice: 5400, stock: 16, popular: 89, promo: true, desc: 'Лёгкий и прочный литой диск для Lada Granta, Priora, Kalina.' },
+      { id: 'd6', category: 'disc', brand: 'Yamato', model: 'Segun Minamoto', diam: '18', dWidth: '7.5', pcd: '5*114.3', et: '40', dia: '67.1', color: 'черный', price: 10900, oldPrice: null, stock: 8, popular: 84, promo: false, desc: 'Многоспицевый спортивный дизайн в матово-чёрном цвете.' },
+      { id: 'd7', category: 'disc', brand: 'Trebl штамп', model: '64A45D', diam: '15', dWidth: '6', pcd: '4*100', et: '48', dia: '54.1', color: 'черный', price: 2650, oldPrice: null, stock: 36, popular: 90, promo: false, desc: 'Стальной штампованный диск для Kia Rio / Hyundai Solaris.' },
+      { id: 'd8', category: 'disc', brand: 'Tech-Line', model: '623 BD', diam: '16', dWidth: '6.5', pcd: '5*108', et: '50', dia: '63.3', color: 'черный алмаз', price: 6250, oldPrice: null, stock: 12, popular: 82, promo: false, desc: 'Литой диск для Ford Focus / Mondeo и Chery Tiggo.' },
+      { id: 'a1', category: 'akb', brand: 'Тюмень', model: 'Standard 60 А/ч (обратная)', specsText: '60 А/ч • 550 А • 242×175×190', price: 6190, oldPrice: 6700, stock: 14, popular: 93, promo: true, desc: 'Проверенный уральскими морозами аккумулятор с высоким пусковым током.' },
+      { id: 'a2', category: 'akb', brand: 'Mutlu', model: 'SFB Series 3 63 А/ч', specsText: '63 А/ч • 640 А • Обратная', price: 9450, oldPrice: null, stock: 9, popular: 88, promo: false, desc: 'Кальциевый аккумулятор повышенной надёжности.' },
+      { id: 'a3', category: 'akb', brand: 'Akom', model: 'EFB 65 А/ч', specsText: '65 А/ч • 670 А • Start-Stop', price: 8990, oldPrice: 9600, stock: 7, popular: 85, promo: true, desc: 'Технология EFB для быстрого заряда в городском цикле.' },
+      { id: 'a4', category: 'akb', brand: 'Varta', model: 'Blue Dynamic D24 60 А/ч', specsText: '60 А/ч • 540 А • Обратная', price: 11200, oldPrice: null, stock: 6, popular: 86, promo: false, desc: 'Европейский стандарт надёжности для современных иномарок.' }
+    ];
+
+    const CAR_DB = {
+      'Lada (ВАЗ)': {
+        'Granta': { '2018–2025': { '1.6i (87–106 л.с.)': { tires: ['185/65/15', '175/65/14'], discs: [{ diam: '15', pcd: '4*98' }] } } },
+        'Vesta': { '2015–2025': { '1.6i / 1.8i': { tires: ['185/65/15', '205/55/16'], discs: [{ diam: '15', pcd: '4*100' }] } } }
+      },
+      'Kia': {
+        'Rio': { '2017–2023': { '1.4 / 1.6 MPI': { tires: ['185/65/15', '195/65/15', '205/55/16'], discs: [{ diam: '15', pcd: '4*100' }] } } },
+        'Sportage': { '2016–2024': { '2.0 MPI / 2.4 GDI': { tires: ['215/65/16', '225/65/17'], discs: [{ diam: '16', pcd: '5*114.3' }, { diam: '17', pcd: '5*114.3' }] } } }
+      },
+      'Hyundai': {
+        'Solaris': { '2017–2023': { '1.4 / 1.6': { tires: ['185/65/15', '195/65/15'], discs: [{ diam: '15', pcd: '4*100' }] } } },
+        'Creta': { '2016–2024': { '1.6 / 2.0': { tires: ['215/60/16', '215/65/16'], discs: [{ diam: '16', pcd: '5*114.3' }] } } }
+      },
+      'Toyota': {
+        'Camry': { '2018–2024': { '2.0 / 2.5 / 3.5': { tires: ['215/60/16', '225/45/18'], discs: [{ diam: '17', pcd: '5*114.3' }, { diam: '18', pcd: '5*114.3' }] } } },
+        'RAV4': { '2019–2025': { '2.0 / 2.5 AWD': { tires: ['225/65/17', '235/65/17'], discs: [{ diam: '17', pcd: '5*114.3' }] } } }
+      },
+      'Volkswagen': {
+        'Polo': { '2015–2022': { '1.6 MPI / 1.4 TSI': { tires: ['185/65/15', '195/65/15', '205/55/16'], discs: [{ diam: '15', pcd: '5*100' }] } } },
+        'Tiguan': { '2017–2024': { '1.4 TSI / 2.0 TSI': { tires: ['215/65/16', '225/65/17'], discs: [{ diam: '17', pcd: '5*112' }] } } }
+      },
+      'Skoda': {
+        'Octavia': { '2014–2023': { '1.6 MPI / 1.4 TSI': { tires: ['195/65/15', '205/55/16'], discs: [{ diam: '17', pcd: '5*112' }] } } }
+      }
+    };
+
+    const CITIES = {
+      'Екатеринбург': 'Доставим завтра после 13:00. При заказе от 4 шин или дисков — бесплатно. Оплата при получении или по счёту.',
+      'Арамиль': 'Бесплатная доставка от 4 штук. Доступен самовывоз на РК «Арамильский привоз» (по предзаказу) и шиномонтаж.',
+      'Сысерть': 'Регулярная доставка на следующий день после 13:00. Возможна запись на партнёрский шиномонтаж.',
+      'Березовский': 'Бесплатная доставка комплекта от 4 шт. до подъезда или сервиса завтра после 13:00.',
+      'Верхняя Пышма': 'При покупке от 4 единиц товара доставляем бесплатно. Водитель звонит за 1 час до прибытия.',
+      'Первоуральск': 'Прямая доставка со склада. Точное время согласуется с менеджером после подтверждения заказа.',
+      'Заречный': 'Доставка по маршруту — ближайший рейс завтра после 13:00.',
+      'Реж': 'Бесплатная доставка при покупке от 4 штук. Резерв закрепляется сразу после заказа на сайте.'
+    };
+
+    const state = {
+      catalogOpen: false,
+      category: 'all',
+      sort: 'popular',
+      search: '',
+      brand: '',
+      tire: { width: '', height: '', diam: '', season: '', studs: '', brand: '' },
+      disc: { diam: '', dWidth: '', pcd: '', et: '', brand: '', color: '' },
+      cart: JSON.parse(localStorage.getItem('4shina_cart_v2') || '[]')
+    };
+
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => document.querySelectorAll(s);
+    const fmt = (n) => Number(n).toLocaleString('ru-RU') + ' ₽';
+
+    function productName(p) {
+      if (p.category === 'tire') return `${p.brand} ${p.model} ${p.width}/${p.height} R${p.diam}`;
+      if (p.category === 'disc') return `${p.brand} ${p.model} ${p.dWidth}×${p.diam} ${p.pcd} ET${p.et}`;
+      return `АКБ ${p.brand} ${p.model}`;
+    }
+
+    function productSVG(p) {
+      if (p.category === 'tire') {
+        const ring = p.season === 'winter' ? '#3b82f6' : p.season === 'mud' ? '#0f9d58' : '#0284c7';
+        return `<svg width="104" height="104" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="48" fill="#0f2342" stroke="#0b1930" stroke-width="4"/>
+          <circle cx="60" cy="60" r="40" stroke="#264370" stroke-width="5" stroke-dasharray="7 6"/>
+          <circle cx="60" cy="60" r="27" fill="#ffffff" stroke="${ring}" stroke-width="3"/>
+          <path d="M60 35v50M35 60h50M42 42l36 36M78 42 42 78" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="9" fill="#1d4ed8"/>
+          ${p.studs === 'yes' ? '<circle cx="21" cy="40" r="2.3" fill="#93c5fd"/><circle cx="99" cy="40" r="2.3" fill="#93c5fd"/><circle cx="21" cy="80" r="2.3" fill="#93c5fd"/><circle cx="99" cy="80" r="2.3" fill="#93c5fd"/>' : ''}
+        </svg>`;
+      }
+      if (p.category === 'disc') {
+        const rim = p.color === 'черный' ? '#1e293b' : p.color === 'серый' ? '#64748b' : p.color === 'черный алмаз' ? '#1e3354' : '#ffffff';
+        const spoke = p.color === 'черный' ? '#475569' : p.color === 'черный алмаз' ? '#dbeafe' : '#3b82f6';
+        return `<svg width="104" height="104" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="45" fill="${rim}" stroke="#93c5fd" stroke-width="4"/>
+          <circle cx="60" cy="60" r="35" fill="none" stroke="${spoke}" stroke-width="1.8" opacity="0.7"/>
+          <path d="M60 18v84M18 60h84M30 30l60 60M90 30 30 90" stroke="${spoke}" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="13" fill="#0b1930" stroke="${spoke}" stroke-width="2"/>
+          <circle cx="60" cy="60" r="4" fill="#dbeafe"/>
+        </svg>`;
+      }
+      return `<svg width="108" height="92" viewBox="0 0 120 100" fill="none">
+        <rect x="14" y="24" width="92" height="60" rx="10" fill="#0f2342"/>
+        <rect x="26" y="14" width="16" height="10" rx="3" fill="#1d4ed8"/>
+        <rect x="78" y="14" width="16" height="10" rx="3" fill="#93c5fd"/>
+        <rect x="24" y="36" width="72" height="36" rx="6" fill="#1e3354"/>
+        <path d="M62 42l-8 13h7l-3 11 10-14h-7l1-10z" fill="#60a5fa"/>
+      </svg>`;
+    }
+
+    function openCatalog(scroll = true) {
+      state.catalogOpen = true;
+      $('#catalogSection').classList.add('open');
+      renderCatalog();
+      if (scroll) {
+        setTimeout(() => $('#catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+      }
+    }
+
+    function hideCatalog() {
+      state.catalogOpen = false;
+      $('#catalogSection').classList.remove('open');
+    }
+
+    function getFiltered() {
+      let list = PRODUCTS.filter((p) => {
+        if (state.category !== 'all' && p.category !== state.category) return false;
+        if (state.brand && p.brand !== state.brand) return false;
+        if (state.search) {
+          const hay = (productName(p) + ' ' + (p.desc || '') + ' ' + (p.color || '') + ' ' + (p.specsText || '')).toLowerCase();
+          if (!hay.includes(state.search.toLowerCase())) return false;
+        }
+        const tf = state.tire;
+        if (Object.values(tf).some(Boolean)) {
+          if (p.category !== 'tire') return false;
+          if (tf.width && p.width !== tf.width) return false;
+          if (tf.height && p.height !== tf.height) return false;
+          if (tf.diam && p.diam !== tf.diam) return false;
+          if (tf.season && p.season !== tf.season) return false;
+          if (tf.studs && p.studs !== tf.studs) return false;
+          if (tf.brand && p.brand !== tf.brand) return false;
+        }
+        const df = state.disc;
+        if (Object.values(df).some(Boolean)) {
+          if (p.category !== 'disc') return false;
+          if (df.diam && p.diam !== df.diam) return false;
+          if (df.dWidth && p.dWidth !== df.dWidth) return false;
+          if (df.pcd && p.pcd !== df.pcd) return false;
+          if (df.et && p.et !== df.et) return false;
+          if (df.brand && p.brand !== df.brand) return false;
+          if (df.color && p.color !== df.color) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (state.sort === 'brand') list.sort((a, b) => a.brand.localeCompare(b.brand, 'ru'));
+      else list.sort((a, b) => b.popular - a.popular);
+      return list;
+    }
+
+    function renderTags() {
+      const box = $('#activeTags');
+      const tags = [];
+      const sMap = { winter: 'Зимние', summer: 'Летние', mud: 'Грязевые / AT' };
+      const stMap = { yes: 'Шипы', no: 'Без шипов' };
+
+      if (state.search) tags.push({ l: `Поиск: ${state.search}`, c: () => { state.search = ''; $('#searchInput').value = ''; } });
+      if (state.brand) tags.push({ l: `Бренд: ${state.brand}`, c: () => { state.brand = ''; } });
+      if (state.tire.width) tags.push({ l: `Ширина ${state.tire.width}`, c: () => { state.tire.width = ''; $('#tWidth').value = ''; } });
+      if (state.tire.height) tags.push({ l: `Профиль ${state.tire.height}`, c: () => { state.tire.height = ''; $('#tHeight').value = ''; } });
+      if (state.tire.diam) tags.push({ l: `R${state.tire.diam}`, c: () => { state.tire.diam = ''; $('#tDiam').value = ''; } });
+      if (state.tire.season) tags.push({ l: sMap[state.tire.season], c: () => { state.tire.season = ''; $('#tSeason').value = ''; } });
+      if (state.tire.studs) tags.push({ l: stMap[state.tire.studs], c: () => { state.tire.studs = ''; $('#tStuds').value = ''; } });
+      if (state.tire.brand) tags.push({ l: state.tire.brand, c: () => { state.tire.brand = ''; $('#tBrand').value = ''; } });
+
+      if (state.disc.diam) tags.push({ l: `Диск R${state.disc.diam}`, c: () => { state.disc.diam = ''; $('#dDiam').value = ''; } });
+      if (state.disc.dWidth) tags.push({ l: `Ширина ${state.disc.dWidth}`, c: () => { state.disc.dWidth = ''; $('#dWidth').value = ''; } });
+      if (state.disc.pcd) tags.push({ l: `PCD ${state.disc.pcd}`, c: () => { state.disc.pcd = ''; $('#dPcd').value = ''; } });
+      if (state.disc.et) tags.push({ l: `ET${state.disc.et}`, c: () => { state.disc.et = ''; $('#dEt').value = ''; } });
+      if (state.disc.brand) tags.push({ l: state.disc.brand, c: () => { state.disc.brand = ''; $('#dBrand').value = ''; } });
+      if (state.disc.color) tags.push({ l: state.disc.color, c: () => { state.disc.color = ''; $('#dColor').value = ''; } });
+
+      $('#resetAllBtn').style.display = tags.length ? 'inline-flex' : 'none';
+      box.innerHTML = '';
+      tags.forEach((t) => {
+        const el = document.createElement('span');
+        el.className = 'filter-chip';
+        el.innerHTML = `${t.l} <button type="button" aria-label="Удалить">&times;</button>`;
+        el.querySelector('button').addEventListener('click', () => { t.c(); renderCatalog(); });
+        box.appendChild(el);
+      });
+    }
+
+    function renderCatalog() {
+      renderTags();
+      const items = getFiltered();
+      const titles = { all: 'Каталог товаров', tire: 'Каталог шин', disc: 'Каталог дисков', akb: 'Аккумуляторы (АКБ)' };
+      $('#catalogTitle').textContent = titles[state.category] || 'Результаты подбора';
+      $('#catalogCount').textContent = `Найдено позиций: ${items.length}`;
+
+      const grid = $('#productGrid');
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="empty-box">
+            <h3>По выбранным параметрам позиций не найдено</h3>
+            <p>В демо-каталоге 24 популярных товара. Сбросьте фильтры или позвоните +7 (343) 201-20-44 — подберём из 9 000 позиций со склада.</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="resetFilters(true)">Показать весь каталог</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((p) => {
+        const defQty = p.category === 'akb' ? 1 : 4;
+        const badges = [];
+        if (p.category === 'tire') {
+          badges.push(`<span class="badge badge-blue">${p.season === 'winter' ? 'Зима' : p.season === 'mud' ? 'AT / Грязь' : 'Лето'}</span>`);
+          if (p.studs === 'yes') badges.push('<span class="badge">Шипы</span>');
+        } else if (p.category === 'disc') {
+          badges.push(`<span class="badge">${p.color}</span>`);
+        } else {
+          badges.push('<span class="badge badge-blue">АКБ</span>');
+        }
+        if (p.promo) badges.push('<span class="badge badge-promo">Выгода</span>');
+
+        const specs = p.category === 'tire'
+          ? [`${p.width}/${p.height} R${p.diam}`, p.studs === 'yes' ? 'Шипованная' : 'Без шипов']
+          : p.category === 'disc'
+          ? [`R${p.diam}×${p.dWidth}`, `PCD ${p.pcd}`, `ET${p.et}`]
+          : [p.specsText];
+
+        return `
+          <article class="product-card">
+            <div class="badges">${badges.join('')}</div>
+            <div class="p-visual" onclick="openProduct('${p.id}')">${productSVG(p)}</div>
+            <div class="p-brand">${p.brand}</div>
+            <h3 class="p-name" onclick="openProduct('${p.id}')">${productName(p)}</h3>
+            <div class="p-specs">${specs.map((s) => `<span class="p-spec">${s}</span>`).join('')}</div>
+            <div class="p-bottom">
+              <div class="p-stock">● В наличии (${p.stock} шт.)</div>
+              <div class="p-price-row">
+                <div>
+                  <span class="p-price">${fmt(p.price)}</span>
+                  ${p.oldPrice ? `<span class="p-old">${fmt(p.oldPrice)}</span>` : ''}
+                </div>
+                ${p.category !== 'akb' ? `<span class="p-set">4 шт: ${fmt(p.price * 4)}</span>` : ''}
+              </div>
+              <div class="p-actions">
+                <div class="stepper">
+                  <button type="button" onclick="stepCard('${p.id}', -1)">−</button>
+                  <span id="q-${p.id}">${defQty}</span>
+                  <button type="button" onclick="stepCard('${p.id}', 1)">+</button>
+                </div>
+                <button type="button" class="p-buy" onclick="buyFromCard('${p.id}')">В корзину</button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    window.stepCard = (id, d) => {
+      const el = $(`#q-${id}`);
+      el.textContent = Math.max(1, Math.min(20, parseInt(el.textContent, 10) + d));
+    };
+    window.buyFromCard = (id) => addToCart(id, parseInt($(`#q-${id}`).textContent, 10) || 1);
+
+    window.resetFilters = (keepOpen = false) => {
+      state.category = 'all';
+      state.search = '';
+      state.brand = '';
+      Object.keys(state.tire).forEach((k) => state.tire[k] = '');
+      Object.keys(state.disc).forEach((k) => state.disc[k] = '');
+      ['#tWidth','#tHeight','#tDiam','#tSeason','#tStuds','#tBrand','#dDiam','#dWidth','#dPcd','#dEt','#dBrand','#dColor','#searchInput','#mobileSearchInput'].forEach((s) => {
+        if ($(s)) $(s).value = '';
+      });
+      $$('.seg-pill').forEach((b) => b.classList.toggle('active', b.dataset.cat === 'all'));
+      if (keepOpen || state.catalogOpen) renderCatalog();
+    };
+
+    /* ===== КОРЗИНА ===== */
+    function saveCart() {
+      localStorage.setItem('4shina_cart_v2', JSON.stringify(state.cart));
+      renderCart();
+    }
+    function addToCart(id, qty = 1) {
+      const ex = state.cart.find((c) => c.id === id);
+      if (ex) ex.qty += qty; else state.cart.push({ id, qty });
+      saveCart();
+      const p = PRODUCTS.find((x) => x.id === id);
+      toast(`Добавлено: ${productName(p)} (${qty} шт.)`);
+    }
+    window.addToCart = addToCart;
+
+    window.chgCart = (id, d) => {
+      const it = state.cart.find((c) => c.id === id);
+      if (!it) return;
+      it.qty += d;
+      if (it.qty <= 0) state.cart = state.cart.filter((c) => c.id !== id);
+      saveCart();
+    };
+
+    function renderCart() {
+      let sum = 0, cnt = 0, wheels = 0;
+      const html = state.cart.map((e) => {
+        const p = PRODUCTS.find((x) => x.id === e.id);
+        if (!p) return '';
+        sum += p.price * e.qty;
+        cnt += e.qty;
+        if (p.category === 'tire' || p.category === 'disc') wheels += e.qty;
+        return `
+          <div class="cart-row">
+            <div class="cart-thumb">${productSVG(p)}</div>
+            <div class="cart-meta">
+              <div class="cart-title">${productName(p)}</div>
+              <div class="cart-sub">${fmt(p.price)} / шт.</div>
+              <div class="cart-ctrl">
+                <div class="stepper" style="height:30px;">
+                  <button type="button" onclick="chgCart('${p.id}', -1)">−</button>
+                  <span>${e.qty}</span>
+                  <button type="button" onclick="chgCart('${p.id}', 1)">+</button>
+                </div>
+                <span class="cart-line-price">${fmt(p.price * e.qty)}</span>
+                <button type="button" class="del-btn" onclick="chgCart('${p.id}', -999)">Удалить</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      $('#cartItems').innerHTML = html || `
+        <div style="text-align:center; padding:56px 16px; color:var(--muted);">
+          <p style="font-weight:700; color:var(--navy); margin-bottom:6px;">Корзина пуста</p>
+          <p style="font-size:13px;">Подберите шины, диски или АКБ, чтобы оформить резерв со склада.</p>
+        </div>`;
+
+      $('#cartCount').textContent = cnt;
+      $('#cartSum').textContent = fmt(sum);
+      $('#drawerTotal').textContent = fmt(sum);
+
+      const bar = $('#freeBar');
+      if (wheels >= 4) {
+        bar.className = 'free-bar done';
+        bar.textContent = '✓ Бесплатная доставка по Екатеринбургу и ближайшим городам!';
+      } else {
+        bar.className = 'free-bar';
+        bar.textContent = `Добавьте ещё ${4 - wheels} шт. шин или дисков — доставка станет бесплатной`;
+      }
+    }
+
+    /* ===== МОДАЛКА ТОВАРА ===== */
+    window.openProduct = (id) => {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (!p) return;
+      const rows = p.category === 'tire'
+        ? [['Размер', `${p.width}/${p.height} R${p.diam}`], ['Сезон', p.season === 'winter' ? 'Зимние' : p.season === 'mud' ? 'AT / Грязевые' : 'Летние'], ['Шипы', p.studs === 'yes' ? 'Да' : 'Нет'], ['Наличие', `${p.stock} шт.`]]
+        : p.category === 'disc'
+        ? [['Размер', `${p.dWidth} × R${p.diam}`], ['Разболтовка (PCD)', p.pcd], ['Вылет (ET) / DIA', `ET${p.et} / ${p.dia}`], ['Цвет', p.color], ['Наличие', `${p.stock} шт.`]]
+        : [['Параметры', p.specsText], ['Наличие', `${p.stock} шт.`]];
+
+      $('#productModalBody').innerHTML = `
+        <div class="modal-head">
+          <h3>${productName(p)}</h3>
+          <button type="button" class="icon-close" onclick="closeOverlays()">&times;</button>
+        </div>
+        <div style="display:grid; grid-template-columns:130px 1fr; gap:18px; align-items:center;">
+          <div class="p-visual" style="margin:0; height:124px;">${productSVG(p)}</div>
+          <div>
+            <div class="p-stock">● В наличии на складе</div>
+            <div style="font-size:26px; font-weight:800; color:var(--navy);">${fmt(p.price)}</div>
+            ${p.category !== 'akb' ? `<div style="font-size:13px; color:var(--muted);">Комплект 4 шт.: <strong>${fmt(p.price * 4)}</strong></div>` : ''}
+          </div>
+        </div>
+        <p style="font-size:14px; color:var(--muted); margin-top:14px;">${p.desc}</p>
+        <table class="spec-table">${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="addToCart('${p.id}', ${p.category === 'akb' ? 1 : 4}); closeOverlays();">
+            В корзину (${p.category === 'akb' ? '1 шт.' : '4 шт.'})
+          </button>
+          <button type="button" class="btn btn-ghost" onclick="addToCart('${p.id}', 1); closeOverlays();">+ 1 шт.</button>
+        </div>`;
+      openModal('#productModal');
+    };
+
+    /* ===== ПОДБОР ПО АВТО ===== */
+    function initCarPicker() {
+      const m1 = $('#carMake'), m2 = $('#carModel'), m3 = $('#carYear'), m4 = $('#carMod'), box = $('#carMatch');
+      Object.keys(CAR_DB).forEach((mk) => m1.insertAdjacentHTML('beforeend', `<option value="${mk}">${mk}</option>`));
+
+      m1.addEventListener('change', () => {
+        m2.innerHTML = '<option value="">Выберите модель</option>';
+        m3.innerHTML = '<option value="">Сначала модель</option>';
+        m4.innerHTML = '<option value="">Сначала год</option>';
+        m3.disabled = m4.disabled = true; box.classList.remove('visible');
+        if (!m1.value) { m2.disabled = true; return; }
+        Object.keys(CAR_DB[m1.value]).forEach((md) => m2.insertAdjacentHTML('beforeend', `<option value="${md}">${md}</option>`));
+        m2.disabled = false;
+      });
+      m2.addEventListener('change', () => {
+        m3.innerHTML = '<option value="">Выберите год</option>';
+        m4.innerHTML = '<option value="">Сначала год</option>';
+        m4.disabled = true; box.classList.remove('visible');
+        if (!m2.value) { m3.disabled = true; return; }
+        Object.keys(CAR_DB[m1.value][m2.value]).forEach((y) => m3.insertAdjacentHTML('beforeend', `<option value="${y}">${y}</option>`));
+        m3.disabled = false;
+      });
+      m3.addEventListener('change', () => {
+        m4.innerHTML = '<option value="">Выберите модификацию</option>';
+        box.classList.remove('visible');
+        if (!m3.value) { m4.disabled = true; return; }
+        Object.keys(CAR_DB[m1.value][m2.value][m3.value]).forEach((mod) => m4.insertAdjacentHTML('beforeend', `<option value="${mod}">${mod}</option>`));
+        m4.disabled = false;
+      });
+      m4.addEventListener('change', () => {
+        if (!m4.value) { box.classList.remove('visible'); return; }
+        const data = CAR_DB[m1.value][m2.value][m3.value][m4.value];
+        $('#carMatchTitle').textContent = `Заводские размеры для ${m1.value} ${m2.value} (${m3.value}):`;
+        const list = $('#carMatchList');
+        list.innerHTML = '';
+        data.tires.forEach((s) => {
+          const [w, h, d] = s.split('/');
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'car-btn'; b.textContent = `Шины ${w}/${h} R${d}`;
+          b.addEventListener('click', () => {
+            resetFilters(false);
+            state.category = 'tire';
+            state.tire.width = w; state.tire.height = h; state.tire.diam = d;
+            $('#tWidth').value = w; $('#tHeight').value = h; $('#tDiam').value = d;
+            $$('.seg-pill').forEach((p) => p.classList.toggle('active', p.dataset.cat === 'tire'));
+            openCatalog(true);
+          });
+          list.appendChild(b);
+        });
+        data.discs.forEach((dObj) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'car-btn'; b.textContent = `Диски R${dObj.diam} (${dObj.pcd})`;
+          b.addEventListener('click', () => {
+            resetFilters(false);
+            state.category = 'disc';
+            state.disc.diam = dObj.diam; state.disc.pcd = dObj.pcd;
+            $('#dDiam').value = dObj.diam; $('#dPcd').value = dObj.pcd;
+            $$('.seg-pill').forEach((p) => p.classList.toggle('active', p.dataset.cat === 'disc'));
+            openCatalog(true);
+          });
+          list.appendChild(b);
+        });
+        box.classList.add('visible');
+      });
+    }
+
+    /* ===== МОДАЛКИ, КОРЗИНА, TOAST ===== */
+    let tmr;
+    function toast(msg) {
+      const el = $('#toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(tmr);
+      tmr = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+    function openCart() { $('#overlay').classList.add('open'); $('#cartDrawer').classList.add('open'); }
+    function openModal(sel) {
+      $('#cartDrawer').classList.remove('open');
+      $('#overlay').classList.add('open');
+      $(sel).classList.add('open');
+    }
+    window.closeOverlays = () => {
+      $$('.modal').forEach((m) => m.classList.remove('open'));
+      $('#cartDrawer').classList.remove('open');
+      $('#overlay').classList.remove('open');
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Актуальная дата
+      const now = new Date();
+      $('#catalogDate').textContent = `${String(now.getDate()).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')}.${now.getFullYear()}`;
+
+      // Тень шапки при скролле
+      window.addEventListener('scroll', () => {
+        $('#siteHeader').classList.toggle('scrolled', window.scrollY > 12);
+      }, { passive: true });
+
+      // Плавное появление блоков
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      $$('.reveal').forEach((el) => io.observe(el));
+
+      // Вкладки конфигуратора
+      $$('.picker-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          $$('.picker-tab').forEach((t) => t.classList.remove('active'));
+          $$('.picker-pane').forEach((p) => p.classList.remove('active'));
+          tab.classList.add('active');
+          $(`#pane-${tab.dataset.tab}`).classList.add('active');
+        });
+      });
+
+      // Подбор шин
+      $('#applyTireBtn').addEventListener('click', () => {
+        Object.keys(state.disc).forEach((k) => state.disc[k] = '');
+        state.brand = ''; state.category = 'tire';
+        state.tire = {
+          width: $('#tWidth').value, height: $('#tHeight').value, diam: $('#tDiam').value,
+          season: $('#tSeason').value, studs: $('#tStuds').value, brand: $('#tBrand').value
+        };
+        $$('.seg-pill').forEach((p) => p.classList.toggle('active', p.dataset.cat === 'tire'));
+        openCatalog(true);
+      });
+      $('#resetTireBtn').addEventListener('click', () => resetFilters(false));
+
+      $$('[data-quick-tire]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const [w, h, d] = b.dataset.quickTire.split('/');
+          $('#tWidth').value = w; $('#tHeight').value = h; $('#tDiam').value = d;
+          $('#applyTireBtn').click();
+        });
+      });
+
+      // Подбор дисков
+      $('#applyDiscBtn').addEventListener('click', () => {
+        Object.keys(state.tire).forEach((k) => state.tire[k] = '');
+        state.brand = ''; state.category = 'disc';
+        state.disc = {
+          diam: $('#dDiam').value, dWidth: $('#dWidth').value, pcd: $('#dPcd').value,
+          et: $('#dEt').value, brand: $('#dBrand').value, color: $('#dColor').value
+        };
+        $$('.seg-pill').forEach((p) => p.classList.toggle('active', p.dataset.cat === 'disc'));
+        openCatalog(true);
+      });
+      $('#resetDiscBtn').addEventListener('click', () => resetFilters(false));
+
+      $$('[data-quick-disc]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const [d, pcd] = b.dataset.quickDisc.split('|');
+          $('#dDiam').value = d; $('#dPcd').value = pcd;
+          $('#applyDiscBtn').click();
+        });
+      });
+
+      // Открытие каталога по клику на разделы / навигацию
+      $$('[data-open-cat]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const cat = el.dataset.openCat;
+          resetFilters(false);
+          state.category = cat;
+          $$('.seg-pill').forEach((p) => p.classList.toggle('active', p.dataset.cat === cat));
+          $('#mobileDrawer').classList.remove('open');
+          openCatalog(true);
+        });
+      });
+
+      // Переключатель категорий внутри открытого каталога
+      $$('.seg-pill').forEach((p) => {
+        p.addEventListener('click', () => {
+          $$('.seg-pill').forEach((b) => b.classList.remove('active'));
+          p.classList.add('active');
+          state.category = p.dataset.cat;
+          if (state.category !== 'tire') Object.keys(state.tire).forEach((k) => state.tire[k] = '');
+          if (state.category !== 'disc') Object.keys(state.disc).forEach((k) => state.disc[k] = '');
+          renderCatalog();
+        });
+      });
+
+      $('#sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; renderCatalog(); });
+      $('#resetAllBtn').addEventListener('click', () => resetFilters(true));
+      $('#hideCatalogBtn').addEventListener('click', hideCatalog);
+
+      // Поиск
+      $('#searchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.search = $('#searchInput').value.trim();
+        openCatalog(true);
+      });
+      $('#mobileSearchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.search = $('#mobileSearchInput').value.trim();
+        $('#mobileDrawer').classList.remove('open');
+        openCatalog(true);
+      });
+
+      // Бренды
+      const cloud = $('#brandCloud');
+      [...new Set(PRODUCTS.map((p) => p.brand))].forEach((br) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'brand-item'; b.textContent = br;
+        b.addEventListener('click', () => {
+          resetFilters(false);
+          state.brand = br;
+          openCatalog(true);
+        });
+        cloud.appendChild(b);
+      });
+
+      // Города доставки
+      const cTabs = $('#cityTabs'), cKeys = Object.keys(CITIES);
+      cKeys.forEach((city, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'city-tab' + (idx === 0 ? ' active' : ''); b.textContent = city;
+        b.addEventListener('click', () => {
+          $$('.city-tab').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          $('#cityInfo').innerHTML = `<strong>${city}:</strong> ${CITIES[city]}`;
+        });
+        cTabs.appendChild(b);
+      });
+      $('#cityInfo').innerHTML = `<strong>${cKeys[0]}:</strong> ${CITIES[cKeys[0]]}`;
+
+      // FAQ
+      $$('.faq-btn').forEach((btn) => {
+        btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+      });
+
+      // Мобильное меню и модалки
+      $('#burgerBtn').addEventListener('click', () => $('#mobileDrawer').classList.toggle('open'));
+      $('#openCartBtn').addEventListener('click', openCart);
+      $('#closeCartBtn').addEventListener('click', closeOverlays);
+      $('#overlay').addEventListener('click', closeOverlays);
+      $$('[data-close-modal]').forEach((b) => b.addEventListener('click', closeOverlays));
+
+      $('#clearCartBtn').addEventListener('click', () => { state.cart = []; saveCart(); toast('Корзина очищена'); });
+      $('#checkoutBtn').addEventListener('click', () => {
+        if (!state.cart.length) { toast('Сначала добавьте товары в корзину'); return; }
+        openModal('#checkoutModal');
+      });
+
+      $('#openPriceMatchBtn').addEventListener('click', () => {
+        $('#leadTitle').textContent = 'Своя цена на диски СКАД и КиК';
+        $('#leadNoteWrap').style.display = 'block';
+        openModal('#leadModal');
+      });
+      $('#openCallbackBtn').addEventListener('click', () => {
+        $('#leadTitle').textContent = 'Заказать обратный звонок';
+        $('#leadNoteWrap').style.display = 'none';
+        openModal('#leadModal');
+      });
+
+      $('#checkoutForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const num = '4S-' + Math.floor(10000 + Math.random() * 90000);
+        state.cart = []; saveCart(); e.target.reset(); closeOverlays();
+        toast(`Заказ #${num} оформлен! Менеджер скоро свяжется с вами.`);
+      });
+      $('#leadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset(); closeOverlays();
+        toast('Заявка отправлена! Мы перезвоним в рабочее время.');
+      });
+
+      initCarPicker();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
